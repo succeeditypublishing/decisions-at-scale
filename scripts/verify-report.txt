@@ -1,0 +1,40 @@
+Decisions at Scale - script verification
+date:     2026-12-04T14:12:11-05:00
+host:     node-alloc-413311c0-2af3-4332-ae21-cc3956acf680
+kernel:   6.6.102-5.3.1.alnx4.x86_64
+os:       Debian GNU/Linux 12 (bookworm) (ID=debian VERSION_ID=12)
+dnf:      missing
+systemd:  /usr/bin/systemctl
+nft:      /usr/sbin/nft
+selinux:  missing
+
+WARNING: this does not look like a RHEL-family release.
+         The scripts refuse to run on other distributions by design.
+
+script                           rc   result
+harden-system.sh                 3    SKIP - dependency or platform missing
+audit-permissions.sh             1    OK - ran, found items to review
+bootstrap-server.sh              3    SKIP - dependency or platform missing
+migration-preflight.sh           3    SKIP - dependency or platform missing
+observability-baseline.sh        3    SKIP - dependency or platform missing
+verify-backups.sh                3    SKIP - dependency or platform missing
+airgap-backup.sh                 3    SKIP - dependency or platform missing
+wireguard-keygen.sh              3    SKIP - dependency or platform missing
+backup-window-open.sh            0    OK - ran clean
+backup-window-close.sh           0    OK - ran clean
+update-motd.sh                   0    OK - ran clean
+image-scan.sh                    3    SKIP - dependency or platform missing
+agent-tool-policy-check.sh       1    OK - ran, found items to review
+ai-context-redactor.sh           0    OK - ran clean
+ai-prompt-injection-probe.sh     0    OK - ran clean
+
+How to read this:
+  0  ran clean
+  1  ran and reported findings (normal for audit and policy scripts)
+  2  refused because arguments were missing (usage message)
+  3  refused because a dependency or the platform is missing
+  >3 unexpected error: copy that block into a bug report
+
+A 3 on a dependency line is not a script bug. Install the package it
+names and run again. On AlmaLinux 9 the usual missing pieces are
+proxmox-backup-client, wireguard-tools and trivy.
