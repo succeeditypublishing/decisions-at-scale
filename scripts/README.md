@@ -55,6 +55,14 @@ Every script checks its dependencies before it starts and exits `3` with the ins
 4. Snapshot the host, or stand at its console, for anything touching SSH, the firewall, or a network interface.
 5. Verify by hand afterwards, then schedule it if it is a control rather than a one-off.
 
+## Firewall equivalents
+
+Chapter 9 teaches one firewall policy and three ways to express it. See
+[FIREWALL-EQUIVALENTS.md](FIREWALL-EQUIVALENTS.md) for the same rules in
+nftables, iptables and firewalld, the differences between them, and the rule
+that matters most: run one owner, because firewalld and a hand-written nftables
+file overwrite each other on reload.
+
 ## Test status
 
 `bash -n` passes on all sixteen shell scripts, and `shellcheck` reports nothing at any severity. Dry-run smoke tests pass on Debian 12 for the read-only and dry-run paths. The mutating paths are written for the RHEL family 8/9/10 and have **not** been executed against those targets in this revision - run TESTING.md on a disposable VM before you trust them on a real host.
